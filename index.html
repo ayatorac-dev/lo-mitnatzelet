@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#641015">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -30,7 +33,10 @@ html,body{margin:0;height:100%;background:#0d0d0f;overflow:hidden;-webkit-user-s
 body{font-family:NTM,"Arial Hebrew",Arial,sans-serif;color:var(--bur)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 #stage{position:absolute;left:50%;top:50%;width:393px;transform-origin:center;overflow:hidden;background:#000;border-radius:48px}
-#stage.fill{border-radius:0}
+#stage.fill{border-radius:0;background:var(--bur)}
+html.ph,html.ph body{background:#641015!important}
+#edge{display:none;position:fixed;left:0;right:0;top:-60vh;bottom:-60vh;background:#641015;z-index:-1;pointer-events:none}
+html.ph #edge{display:block}
 .layer{position:absolute;inset:0}
 .rv{opacity:0;transform:translateY(10px)}
 .rv.in{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
@@ -38,6 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </style>
 </head>
 <body>
+<div id="edge"></div>
 <div id="stage">
 
 <style>
@@ -733,12 +740,13 @@ function fit(){
  const phone=vh>vw*1.25&&(matchMedia('(pointer:coarse)').matches||vw<=600);
  /* on a real phone: added to the home screen the system status bar sits over our (hidden) bar;
     in the browser our status-bar strip is pushed off the top so the app starts right under the address bar */
- const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
  const cut=phone&&!standalone?40:0;
  const H=phone?Math.round(393*vh/vw)+cut:852; stage.style.height=H+'px';
  stage.style.setProperty('--k',Math.min(1,(H-cut)/852));
  const s=phone?vw/393:Math.min(vw*0.98/393,vh*0.97/H);
- document.body.style.background=phone?'#000':'';
+ document.body.style.background=document.documentElement.style.background=phone?'#641015':'';
+ document.documentElement.classList.toggle('ph',phone);
  stage.style.transform=`translate(-50%,calc(-50% - ${cut*s/2}px)) scale(${s})`;
  stage.classList.toggle('sa',phone&&standalone);
  stage.classList.toggle('fill',phone);
