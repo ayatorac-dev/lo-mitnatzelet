@@ -740,14 +740,16 @@ function fit(){
  const phone=vh>vw*1.25&&(matchMedia('(pointer:coarse)').matches||vw<=600);
  /* on a real phone: added to the home screen the system status bar sits over our (hidden) bar;
     in the browser our status-bar strip is pushed off the top so the app starts right under the address bar */
- const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
- const cut=phone&&!standalone?40:0;
- const H=phone?Math.round(393*vh/vw)+cut:852; stage.style.height=H+'px';
- stage.style.setProperty('--k',Math.min(1,(H-cut)/852));
+ const fsm=matchMedia('(display-mode: fullscreen)').matches;
+ const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches||fsm;
+ /* installed full-screen app (Android): no system bars at all, so drop our empty status-bar strip and most of the home-indicator strip */
+ const cut=!phone?0:fsm?40:!standalone?40:0, cutB=phone&&fsm?20:0;
+ const H=phone?Math.round(393*vh/vw)+cut+cutB:852; stage.style.height=H+'px';
+ stage.style.setProperty('--k',Math.min(1,(H-cut-cutB)/852));
  const s=phone?vw/393:Math.min(vw*0.98/393,vh*0.97/H);
  document.body.style.background=document.documentElement.style.background=phone?'#641015':'';
  document.documentElement.classList.toggle('ph',phone);
- stage.style.transform=`translate(-50%,calc(-50% - ${cut*s/2}px)) scale(${s})`;
+ stage.style.transform=`translate(-50%,calc(-50% - ${(cut-cutB)*s/2}px)) scale(${s})`;
  stage.classList.toggle('sa',phone&&standalone);
  stage.classList.toggle('fill',phone);
  app.style.borderRadius=phone?'0':'48px';
