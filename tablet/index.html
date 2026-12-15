@@ -1274,6 +1274,7 @@ function exScr(day,state){
    let pv=null;if(B.prev){const [pp,pb]=B.prev.split('_').map(Number),PB=ex.pages[pp].b[pb],oi=state.ans[B.prev]??PB.c;pv=h('div','opts one');const ob=h('button','opt sel',OPT(PB.o[oi],ex.big1));ob.tabIndex=-1;pv.append(ob);blk.append(pv)}
    if(q)blk.append(q);
    if(B.k==='rw'){if(ex.frame){if(B.who)blk.append(h('div','bwho ebw',esc(B.who)));blk.append(h('div','bub in-b eb'))}blk.append(h('div','quote',esc(B.o)))}
+   if(B.k==='rw'&&ex.frame){const qq=blk.querySelector('.quote');setTimeout(()=>{if(!qq.isConnected)return;const rg=document.createRange();rg.selectNodeContents(qq);let mn=1e9,mx=-1e9;for(const r of rg.getClientRects()){if(r.width<1)continue;mn=Math.min(mn,r.left);mx=Math.max(mx,r.right)}const k=qq.getBoundingClientRect().width/qq.offsetWidth||1,cs=getComputedStyle(qq);if(mx>mn)qq.style.width=Math.ceil((mx-mn)/k+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+2)+'px'},60)}
    const tb=tbox(text,B.ph,instant);blk.append(tb);reveal(blk);
    if(instant){res();return}
    if(ex.frame&&B.k==='rw'){const qu=blk.querySelector('.quote'),eb=blk.querySelector('.eb'),ew=blk.querySelector('.ebw');[eb,qu,tb,ew].forEach(e=>e&&e.classList.add('sf','rv'));const q2=state.p>0;setTimeout(()=>{eb.classList.add('in');ew&&ew.classList.add('in')},q2?500:1600);setTimeout(()=>qu.classList.add('in'),q2?1300:3200);setTimeout(()=>tb.classList.add('in'),q2?2100:5000);setTimeout(()=>tb.classList.add('wait'),q2?2600:5600)}else
