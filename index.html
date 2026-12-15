@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.TAB=true</script>
+<script>window.TAB=false</script>
 <title>לא מתנצלת</title>
 <meta name="apple-mobile-web-app-title" content="לא מתנצלת">
 <meta name="claude:search" content="Interactive iPhone-style prototype of a Hebrew app for daily exercises in changing the habit of over-apologizing. Opens on a simulated phone home screen with rotating illustrated widgets; tapping the app leads to a daily exercise picker, multiple-choice and auto-typed answers, affirmations and past exercises. Burgundy, pink, orange and yellow, hand-drawn line illustrations.">
@@ -760,7 +760,7 @@ const $=(s,r=document)=>r.querySelector(s);
 const h=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const fitTT=(el,mx=22)=>requestAnimationFrame(()=>{let fs=mx;el.style.fontSize=fs+'px';while(el.scrollWidth>el.clientWidth+1&&fs>14){fs-=.5;el.style.fontSize=fs+'px'}});
+const fitTT=(el,mx=22)=>requestAnimationFrame(()=>{let fs=mx*(window.TAB===true?1:1.22);el.style.fontSize=fs+'px';while(el.scrollWidth>el.clientWidth+1&&fs>14){fs-=.5;el.style.fontSize=fs+'px'}});
 const readT=t=>400+String(t||'').split(/\s+/).filter(Boolean).length*230;
 const OPT=(t,big)=>`<i class="rd" style="color:var(--acx)"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.4"/></svg></i>${big?(()=>{const m=String(t).match(/^([^.]+\.)\s+([\s\S]*)$/)||String(t).match(/^(\S+)\s*(.*)$/);return `<span class="bw"><b>${esc(big===2?m[1].replace(/\.$/,''):m[1])}</b>${m[2]?`<small>${esc(m[2])}</small>`:''}</span>`})():`<span>${esc(t)}</span>`}`;
 const show=(el,d=0)=>{el.classList.add('rv');setTimeout(()=>el.classList.add('in'),d+20)};
@@ -783,7 +783,7 @@ try{if(localStorage.getItem(TKEY))done.set(today,{choice:0})}catch(e){}
 /* tablet build (tablet/index.html): the stage gets wider than the phone's 393pt, so a tablet shows more content at a calmer scale */
 const TAB=window.TAB===true;
 /* phone build: every font a little larger (×1.1), so the text reads comfortably on a phone */
-if(!TAB){const up=rs=>{for(const r of rs){if(r.cssRules&&!r.style)up(r.cssRules);if(!r.style||!r.selectorText)continue;const fs=r.style.fontSize;if(fs&&fs.endsWith('px'))r.style.fontSize=(parseFloat(fs)*1.1).toFixed(1)+'px'}};try{for(const sh of document.styleSheets)up(sh.cssRules)}catch(e){}}let SW=393;
+if(!TAB){const FS=1.22,up=rs=>{for(const r of rs){if(r.cssRules&&!r.style)up(r.cssRules);if(!r.style||!r.selectorText||/\.bw b/.test(r.selectorText))continue;const fs=r.style.fontSize;if(fs&&fs.endsWith('px'))r.style.fontSize=(parseFloat(fs)*FS).toFixed(1)+'px'}};try{for(const sh of document.styleSheets)up(sh.cssRules)}catch(e){}}let SW=393;
 function fit(){
  const vw=innerWidth,vh=innerHeight;
  const phone=vh>vw*1.25&&(matchMedia('(pointer:coarse)').matches||vw<=600);
