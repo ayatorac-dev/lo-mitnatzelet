@@ -1112,7 +1112,12 @@ function homeScr(opt){
    const d=i%7,ih1=ih,w=bw,gc=[0.613,0.592,0.632,0.694,0.631,0.601,0.619][d],gb=[0.953,0.98,0.97,0.93,0.951,0.952,0.954][d],R=r,cy=p.y-ih1*gc;
    const zrg=document.createRange();zrg.selectNodeContents(f0);const zr=zrg.getBoundingClientRect(),zT=(zr.top-cb.top)/kk+st,zL=(zr.left-cb.left)/kk,jb=$('.jbk',s).getBoundingClientRect(),jL=(jb.left-cb.left)/kk;
    let x,y,sc=1;
-   if(d===0){x=TAB?p.x+R+12:Math.max(p.x+R+10,(p.x+R+zL)/2-w/2-14);y=zT-ih1*.02}
+   if(i>=7){ /* second round: same place beside the circle as the first round, on the side that has room */
+    const R2=[1,-1,-1,-1,-1,1,1][d],gp=[12,22,22,12,8,12,16][d],xr=p.x+R+gp,xl=p.x-R-gp-w;
+    let rt=R2>0;if(rt&&xr+w>W-8&&xl>=8)rt=false;else if(!rt&&xl<8&&xr+w<=W-8)rt=true;
+    const room=rt?W-8-(p.x+R+gp):p.x-R-gp-8;sc=Math.min(1,room/w);x=rt?p.x+R+gp:p.x-R-gp-w*sc;
+    y=d===1?p.y+R-ih1*sc*gb:d===6?p.y-R-ih1*sc*(84/130):p.y-ih1*sc*gc;y=Math.max(st+8,Math.min(st+ch-bh*sc-12,y))}
+   else if(d===0){x=TAB?p.x+R+12:Math.max(p.x+R+10,(p.x+R+zL)/2-w/2-14);y=zT-ih1*.02}
    else if(d===1){x=p.x+R+22;y=p.y+R-ih1*gb}
    else if(d===3){sc=1;x=p.x-R-12-w*sc;y=p.y-ih1*sc*gc}
    else if(d===4){sc=1;x=p.x-R-8-w*sc;y=p.y-ih1*sc*gc}
@@ -1234,7 +1239,7 @@ function exScr(day,state){
  };
  const runBlock=(B,bi)=>new Promise(res=>{
   const key=state.p+'_'+bi,blk=h('div','blk');if(ex.frame&&!instant)blk.classList.add('sf');
-  const q=B.q?h('p','ql',ex.frame?String(B.q).split('\n').map(l=>`<span>${esc(l).replace(/_{3,}/g,'<i class="bl"></i>')}</span>`).join(''):esc(B.q)):null;if(q&&ex.frame)setTimeout(()=>fitTT(q,19),0);
+  const q=B.q?h('p','ql',ex.frame?String(B.q).split('\n').map(l=>`<span>${esc(l).replace(/_{3,}/g,'<i class="bl"></i>')}</span>`).join(''):esc(B.q)):null;if(q&&ex.frame)setTimeout(()=>fitTT(q,!TAB&&B.k==='rw'?17:19),0);
   if(B.k==='multi'){
    const box=h('div','opts'),rt=h('div','retry','ניסיון נוסף');
    if(q)blk.append(q);blk.append(box,rt);reveal(blk);
@@ -1269,6 +1274,7 @@ function exScr(day,state){
    let pv=null;if(B.prev){const [pp,pb]=B.prev.split('_').map(Number),PB=ex.pages[pp].b[pb],oi=state.ans[B.prev]??PB.c;pv=h('div','opts one');const ob=h('button','opt sel',OPT(PB.o[oi],ex.big1));ob.tabIndex=-1;pv.append(ob);blk.append(pv)}
    if(q)blk.append(q);
    if(B.k==='rw'){if(ex.frame){if(B.who)blk.append(h('div','bwho ebw',esc(B.who)));blk.append(h('div','bub in-b eb'))}blk.append(h('div','quote',esc(B.o)))}
+   if(!TAB&&B.k==='rw'&&ex.frame){const qq=blk.querySelector('.quote');setTimeout(()=>{if(!qq.isConnected)return;qq.style.maxWidth='100%';const lh=parseFloat(getComputedStyle(qq).lineHeight),pd=parseFloat(getComputedStyle(qq).paddingTop)*2;let f=parseFloat(getComputedStyle(qq).fontSize);while(qq.offsetHeight>lh/parseFloat(getComputedStyle(qq).fontSize)*f*2+pd+4&&f>12){f-=.5;qq.style.fontSize=f+'px'}},0)}
    const tb=tbox(text,B.ph,instant);blk.append(tb);reveal(blk);
    if(instant){res();return}
    if(ex.frame&&B.k==='rw'){const qu=blk.querySelector('.quote'),eb=blk.querySelector('.eb'),ew=blk.querySelector('.ebw');[eb,qu,tb,ew].forEach(e=>e&&e.classList.add('sf','rv'));const q2=state.p>0;setTimeout(()=>{eb.classList.add('in');ew&&ew.classList.add('in')},q2?500:1600);setTimeout(()=>qu.classList.add('in'),q2?1300:3200);setTimeout(()=>tb.classList.add('in'),q2?2100:5000);setTimeout(()=>tb.classList.add('wait'),q2?2600:5600)}else
