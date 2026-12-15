@@ -496,15 +496,15 @@ html.ph #edge{display:block}
 .fna{margin-top:auto;display:flex;justify-content:space-between;padding-top:12px}
 /* phone build: the arrows always stay in view, and the choice areas are a little more compact */
 .nt .fna{position:sticky;bottom:0;z-index:5;pointer-events:none}.nt .fna>*{pointer-events:auto}
-.nt .sq .frm .opts{grid-template-columns:repeat(2,122px)!important;gap:22px 10px!important}
-.nt .sq .frm .opts .opt{width:122px!important}
+.nt .sq .frm .opts{grid-template-columns:repeat(2,132px)!important;gap:22px 10px!important}
+.nt .sq .frm .opts .opt{width:132px!important}
 .nt .dk.sq .frm .opts .opt{padding-top:34px!important}
 .nt .dk.sq.rc .frm .opts .opt{padding:18px 10px 12px!important}
-.nt .frm .opts .opt{padding-top:20px!important;padding-bottom:12px!important}
+.nt .frm .opts .opt{padding-top:22px!important;padding-bottom:14px!important}
 .nt .dk.oc .frm .opts{gap:16px!important}
 .nt .frm .opts{gap:8px}
-.nt .frm .opt .bw b{font-size:26px!important;top:-15px!important}
-.nt .sq .frm .opts .opt .bw b{font-size:22px!important;top:-12px!important}
+.nt .frm .opt .bw b{font-size:28px!important;top:-16px!important}
+.nt .sq .frm .opts .opt .bw b{font-size:24px!important;top:-13px!important}
 .nt .dk .tbox{padding:11px 13px}
 .nt .dk .quote{margin-bottom:12px}
 .nt .dk .quote+.tbox{margin-top:24px}
@@ -805,7 +805,7 @@ try{if(localStorage.getItem(TKEY))done.set(today,{choice:0})}catch(e){}
 /* tablet build (tablet/index.html): the stage gets wider than the phone's 393pt, so a tablet shows more content at a calmer scale */
 const TAB=window.TAB===true;if(TAB)document.documentElement.classList.add('tb');
 /* phone build: every font a little larger (×1.1), so the text reads comfortably on a phone */
-if(!TAB){document.documentElement.classList.add('nt');const FS=1.22,up=rs=>{for(const r of rs){if(r.cssRules&&!r.style)up(r.cssRules);if(!r.style||!r.selectorText||/\.bw b/.test(r.selectorText))continue;const fs=r.style.fontSize;if(fs&&fs.endsWith('px'))r.style.fontSize=(parseFloat(fs)*(/\.opt|\.tbox|\.quote|\.bub|\.f3/.test(r.selectorText)?1:FS)).toFixed(1)+'px'}};try{for(const sh of document.styleSheets)up(sh.cssRules)}catch(e){}}let SW=393;
+if(!TAB){document.documentElement.classList.add('nt');const FS=1.22,up=rs=>{for(const r of rs){if(r.cssRules&&!r.style)up(r.cssRules);if(!r.style||!r.selectorText||/\.bw b/.test(r.selectorText))continue;const fs=r.style.fontSize;if(fs&&fs.endsWith('px'))r.style.fontSize=(parseFloat(fs)*(/\.opt|\.tbox|\.quote|\.bub|\.f3/.test(r.selectorText)?1.1:FS)).toFixed(1)+'px'}};try{for(const sh of document.styleSheets)up(sh.cssRules)}catch(e){}}let SW=393;
 function fit(){
  const vw=innerWidth,vh=innerHeight;
  const phone=vh>vw*1.25&&(matchMedia('(pointer:coarse)').matches||vw<=600);
@@ -1080,7 +1080,7 @@ function homeScr(opt){
  const place=i=>{const foc=cd.classList.contains('focus'),p=P[i],r=SZ/2*(i===cur&&cd.classList.contains('focus')?1.12:1),st=cd.scrollTop,ch=cd.clientHeight;
   const cb=cd.getBoundingClientRect(),kk=cb.width/cd.clientWidth||1,hb=(hw.classList.contains('fx')?f0:hw).getBoundingClientRect(),hB=(hb.bottom-cb.top)/kk+st+6,hL=(hb.left-cb.left)/kk;
   fnr.style.zoom=1;const bw=fnr.offsetWidth,bh=fnr.offsetHeight,ih=$('.fim',fnr).offsetHeight,pp=[];let best=null;
-  if(!foc){const L=pth.getTotalLength();for(let l=0;l<L;l+=4)pp.push(pth.getPointAtLength(l));
+  if(!foc){for(let j=Math.max(0,i-3);j<Math.min(P.length-1,i+3);j++){const a=P[j],b=P[j+1];for(let k=0;k<=12;k++)pp.push({x:a.x+(b.x-a.x)*k/12,y:a.y+(b.y-a.y)*k/12})}
   for(const sc of [1,.92,.84,.76,.68,.6]){const w=bw*sc,hh=bh*sc,g=12;
    const C=[[p.x+r+g,p.y-ih*sc/2],[p.x-r-g-w,p.y-ih*sc/2],[p.x+r+g,p.y-r*.3-hh*.25],[p.x-r-g-w,p.y-r*.3-hh*.25],[p.x+r+g,p.y-hh*.75],[p.x-r-g-w,p.y-hh*.75],[p.x-w/2,p.y+r+g],[p.x-w/2,p.y-r-g-hh]];
    for(const [x,y] of C){let bad=0;
