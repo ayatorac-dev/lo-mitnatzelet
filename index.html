@@ -620,11 +620,11 @@ html.ph #edge{display:block}
 .zk.v{opacity:1;transform:none}
 .fnr img{display:block;zoom:.487}
 /* tablet: the calmer, smaller sizes it had before */
-.tab .fnr img{zoom:.4}
+.tb .fnr img{zoom:.4}
 .nt .hm2 .hi2{font-size:16.5px;line-height:.98;max-width:215px}
-.tab .hm2 .hi2{font-size:17px;max-width:205px}
-.tab .hm2 .hi1{font-size:27px}
-.tab .zk,.tab .fct .f0{font-size:26px}
+.tb .hm2 .hi2{font-size:17px;max-width:205px}
+.tb .hm2 .hi1{font-size:27px}
+.tb .zk,.tb .fct .f0{font-size:26px}
 .fnr .f1{position:absolute;top:0;left:0}
 .fgo{font:13px/1 NTB,sans-serif;color:var(--bur);background:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 5px 12px -7px rgba(100,16,21,.5);opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1);pointer-events:none}
 .fgo.v{opacity:1;pointer-events:auto;animation:fgp 6.4s ease-in-out .8s infinite}
@@ -795,7 +795,7 @@ try{if(localStorage.getItem(TKEY))done.set(today,{choice:0})}catch(e){}
 
 /* ===== stage sizing ===== */
 /* tablet build (tablet/index.html): the stage gets wider than the phone's 393pt, so a tablet shows more content at a calmer scale */
-const TAB=window.TAB===true;
+const TAB=window.TAB===true;if(TAB)document.documentElement.classList.add('tb');
 /* phone build: every font a little larger (×1.1), so the text reads comfortably on a phone */
 if(!TAB){document.documentElement.classList.add('nt');const FS=1.22,up=rs=>{for(const r of rs){if(r.cssRules&&!r.style)up(r.cssRules);if(!r.style||!r.selectorText||/\.bw b/.test(r.selectorText))continue;const fs=r.style.fontSize;if(fs&&fs.endsWith('px'))r.style.fontSize=(parseFloat(fs)*(/\.opt|\.tbox|\.quote|\.bub|\.f3/.test(r.selectorText)?1.08:FS)).toFixed(1)+'px'}};try{for(const sh of document.styleSheets)up(sh.cssRules)}catch(e){}}let SW=393;
 function fit(){
