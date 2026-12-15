@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>window.TAB=false</script>
+<script>window.TAB=true</script>
 <title>לא מתנצלת</title>
 <meta name="apple-mobile-web-app-title" content="לא מתנצלת">
 <meta name="claude:search" content="Interactive iPhone-style prototype of a Hebrew app for daily exercises in changing the habit of over-apologizing. Opens on a simulated phone home screen with rotating illustrated widgets; tapping the app leads to a daily exercise picker, multiple-choice and auto-typed answers, affirmations and past exercises. Burgundy, pink, orange and yellow, hand-drawn line illustrations.">
@@ -646,7 +646,7 @@ html.ph #edge{display:block}
 .jn.ar{animation:jfill .8s cubic-bezier(.4,0,.2,1)}
 @keyframes jfill{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
 .jn.td.bl{border-width:2.6px;animation:tdyb 1.3s ease-in-out infinite}
-@keyframes tdyb{0%,100%{border-color:#fff;box-shadow:0 0 0 0 rgba(237,226,0,0)}50%{border-color:var(--yellow);box-shadow:0 0 0 7px rgba(237,226,0,.38)}}
+@keyframes tdyb{0%,100%{border-color:#fff;box-shadow:0 0 0 0 var(--yellow)}50%{border-color:var(--yellow);box-shadow:0 0 0 3px var(--yellow)}}
 .jn.td.dn{animation:none}
 @keyframes tdb{0%,100%{box-shadow:0 0 0 0 rgba(237,226,0,0)}50%{box-shadow:0 0 0 6px rgba(237,226,0,.35)}}
 .jcard.focus .jn.td.keep:not(.ready){animation:none}
@@ -868,9 +868,7 @@ mine.addEventListener('click',openApp);
 /* tablet (exhibition) build: after a minute without a touch, go back to the opening screen */
 if(TAB){let last=Date.now();['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>last=Date.now(),{passive:true,capture:true}));
  addEventListener('pointermove',()=>last=Date.now(),{passive:true,capture:true});
- setInterval(()=>{if(Date.now()-last<30000)return;last=Date.now();if(!appOpen){openApp();return}
-  if(cur&&cur.classList.contains('hmS')&&!cur.querySelector('.pov,.drw,.jcard.focus')){const c=cur.querySelector('.jcard');if(c&&c.scrollTop>0)c.scrollTo({top:0,behavior:'smooth'});return}
-  fade(homeScr())},3000)}
+ setInterval(()=>{if(Date.now()-last<40000)return;last=Date.now();if(!appOpen){openApp();return}if(cur&&cur.classList.contains('opn'))return;fade(opening())},3000)}
 let y0=null;
 hi.addEventListener('pointerdown',e=>{y0=e.clientY});
 hi.addEventListener('pointerup',e=>{if(y0!==null&&(y0-e.clientY>20||Math.abs(y0-e.clientY)<6))closeApp();y0=null});
@@ -1058,9 +1056,9 @@ function homeScr(opt){
   ns.forEach((n,i)=>{const p=P[i];Object.assign(n.style,{left:p.x+'px',top:p.y+'px',width:SZ+'px',height:SZ+'px',margin:`${-SZ/2}px 0 0 ${-SZ/2}px`,fontSize:(SZ*.34).toFixed(1)+'px'})})};
  /* ---- the day's message beside its circle (with a start button under it), clear of the path, the other circles and the greeting ---- */
  const place=i=>{const foc=cd.classList.contains('focus'),p=P[i],r=SZ/2*(i===cur&&cd.classList.contains('focus')?1.12:1),st=cd.scrollTop,ch=cd.clientHeight;
-  const cb=cd.getBoundingClientRect(),hb=(hw.classList.contains('fx')?f0:hw).getBoundingClientRect(),hB=hb.bottom-cb.top+st+6,hL=hb.left-cb.left;
-  fnr.style.zoom=1;const bw=fnr.offsetWidth,bh=fnr.offsetHeight,ih=$('.fim',fnr).offsetHeight,L=pth.getTotalLength(),pp=[];for(let l=0;l<L;l+=4)pp.push(pth.getPointAtLength(l));
-  let best=null;
+  const cb=cd.getBoundingClientRect(),kk=cb.width/cd.clientWidth||1,hb=(hw.classList.contains('fx')?f0:hw).getBoundingClientRect(),hB=(hb.bottom-cb.top)/kk+st+6,hL=(hb.left-cb.left)/kk;
+  fnr.style.zoom=1;const bw=fnr.offsetWidth,bh=fnr.offsetHeight,ih=$('.fim',fnr).offsetHeight,pp=[];let best=null;
+  if(!foc){const L=pth.getTotalLength();for(let l=0;l<L;l+=4)pp.push(pth.getPointAtLength(l));
   for(const sc of [1,.92,.84,.76,.68,.6]){const w=bw*sc,hh=bh*sc,g=12;
    const C=[[p.x+r+g,p.y-ih*sc/2],[p.x-r-g-w,p.y-ih*sc/2],[p.x+r+g,p.y-r*.3-hh*.25],[p.x-r-g-w,p.y-r*.3-hh*.25],[p.x+r+g,p.y-hh*.75],[p.x-r-g-w,p.y-hh*.75],[p.x-w/2,p.y+r+g],[p.x-w/2,p.y-r-g-hh]];
    for(const [x,y] of C){let bad=0;
@@ -1079,9 +1077,10 @@ function homeScr(opt){
      const cx=Math.max(x,Math.min(p.x,x+w)),cy=Math.max(y,Math.min(p.y,y+hh)),dd=Math.hypot(cx-p.x,cy-p.y);
      const sc2=Math.abs(y+ih*sc/2-p.y)*.9+bad*20+dd*.6+(1-sc)*120;if(best.g==null||sc2<best.g)best={x,y,sc,b:0,g:sc2}}
     }}
+  }
   if(foc){ /* a tapped day: the message at full size, laid out by hand for each day */
    const d=i%7,ih1=ih,w=bw,gc=[0.613,0.592,0.632,0.694,0.631,0.601,0.619][d],gb=[0.953,0.98,0.97,0.93,0.951,0.952,0.954][d],R=r,cy=p.y-ih1*gc;
-   const zrg=document.createRange();zrg.selectNodeContents(f0);const zr=zrg.getBoundingClientRect(),zT=zr.top-cb.top+st,zL=zr.left-cb.left,jb=$('.jbk',s).getBoundingClientRect(),jL=jb.left-cb.left;
+   const zrg=document.createRange();zrg.selectNodeContents(f0);const zr=zrg.getBoundingClientRect(),zT=(zr.top-cb.top)/kk+st,zL=(zr.left-cb.left)/kk,jb=$('.jbk',s).getBoundingClientRect(),jL=(jb.left-cb.left)/kk;
    let x,y,sc=1;
    if(d===0){x=Math.max(p.x+R+10,(p.x+R+zL)/2-w/2-14);y=zT-ih1*.02}
    else if(d===1){x=p.x+R+22;y=p.y+R-ih1*gb}
@@ -1094,14 +1093,15 @@ function homeScr(opt){
    x=Math.max(8,Math.min(W-8-w*sc,x));best={x,y,sc};const z=.487,LEFT=[4,6].includes([2, 1, 0, 4, 6, 5, 3][d]);fgo.style.alignSelf=LEFT?'flex-end':'';fgo.style.marginRight=LEFT?'':[13,4,3,12,17,15,8][d]*z+'px';fgo.style.marginLeft=LEFT?[40,2,2,4,15,61,112][d]*z+'px':''}else{fgo.style.marginRight='';fgo.style.marginLeft='';fgo.style.alignSelf=''}
   if(!foc&&i%7===2&&best.x<p.x)best.x-=10;
   fnr.style.zoom=best.sc;fnr.style.left=best.x/best.sc+'px';fnr.style.top=best.y/best.sc+'px'};
- const msgIn=(i,d=0,bd=-1)=>{const F=FOC[i%7];f1.src=F[0];f2.src=F[1];fnr.dataset.i=i;fnr.classList.toggle('nob',bd<0);fgo.classList.remove('v');
+ if(!window._focPre){window._focPre=FOC.map(p=>p.map(src=>{const im=new Image();im.src=src;im.decode&&im.decode().catch(()=>0);return im}))}
+ const msgIn=(i,d=0,bd=-1)=>{if(parseFloat(getComputedStyle(fnr).opacity)>.05&&!fnr.classList.contains('v')){later(()=>msgIn(i,d,bd),1150);return}const F=FOC[i%7];f1.src=F[0];f2.src=F[1];fnr.dataset.i=i;fnr.classList.toggle('nob',bd<0);fgo.classList.remove('v');
   Promise.all([f1.decode().catch(()=>0),f2.decode().catch(()=>0)]).then(()=>{place(i);later(()=>fnr.classList.add('v'),d);if(bd>=0)later(()=>fgo.classList.add('v'),d+bd)})};
  const msgOut=()=>{fnr.classList.remove('v');fgo.classList.remove('v');zk&&zk.classList.remove('v')};
  const start=i=>{if(s._gone)return;s._gone=1;stopAll();go(exScr(i%7),'none')};
  fgo.onclick=e=>{e.stopPropagation();start(+fnr.dataset.i)};
  /* today: message, then the circle starts to blink yellow — one tap opens the exercise */
  const zk=$('.zk',s);
- const zkIn=()=>{if(today!==3)return;const p=P[today],cb=cd.getBoundingClientRect(),hb=hw.getBoundingClientRect(),rr=hb.right-cb.left;zk.style.right=(W-rr)+'px';zk.style.top=(p.y-SZ/2-zk.offsetHeight-14)+'px';zk.classList.add('v')};
+ const zkIn=()=>{if(today!==3)return;const p=P[today],cb=cd.getBoundingClientRect(),kk=cb.width/cd.clientWidth||1,hb=hw.getBoundingClientRect(),rr=(hb.right-cb.left)/kk;zk.style.right=(W-rr)+'px';zk.style.top=(p.y-SZ/2-zk.offsetHeight-14)+'px';zk.classList.add('v')};
  const todayMsg=(d1,d2)=>{if(tdone)return;cur=today;if(today===3){zkIn();d1+=450}msgIn(today,d1);later(()=>ns[today].classList.add('bl'),d1+d2)};
  const mark=(i,d=450)=>{if(h2._i===i)return;h2._i=i;h2.style.opacity=0;clearTimeout(h2._t);h2._t=setTimeout(()=>{h2.textContent=CHEERS[i%7];h2.classList.toggle('wh',i!==today);h2.style.opacity=1},d)};
  ns.forEach((n,i)=>{
@@ -1112,8 +1112,8 @@ function homeScr(opt){
    h1.classList.add('in');h2.style.opacity=0;h2._i=-1;clearTimeout(h2._t);n.classList.add('keep');cd.classList.add('focus');hm.classList.add('jfo');cd.style.overflowY='hidden';
    later(()=>{h2.textContent=CHEERS[i%7];h2.classList.toggle('wh',i!==today);h2._i=i},900);
    later(()=>{h2.style.opacity=1},1100);
-   later(()=>{hw.classList.add('fx');f0.classList.add('v')},2900);
-   later(()=>msgIn(i,0,1300),3700);later(()=>n.classList.add('ready'),3700)}});
+   later(()=>{hw.classList.add('fx');f0.classList.add('v')},2100);
+   later(()=>msgIn(i,0,1000),2500);later(()=>n.classList.add('ready'),2500)}});
  $('.jbk',s).onclick=()=>{stopAll();msgOut();f0.classList.remove('v');hw.classList.remove('fx');cd.classList.remove('focus');hm.classList.remove('jfo');cd.style.overflowY='';
   ns.forEach(x=>x.classList.remove('keep','ready'));busy=false;mark(today);if(!tdone)later(()=>todayMsg(0,500),500)};
  /* ---- opening: the circles fill one after another up to today, then 'היי מיה' and the day's sentence, then the message ---- */
