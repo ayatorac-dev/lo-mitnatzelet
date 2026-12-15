@@ -645,8 +645,8 @@ html.ph #edge{display:block}
 .jn.fl{}
 .jn.ar{animation:jfill .8s cubic-bezier(.4,0,.2,1)}
 @keyframes jfill{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
-.jn.td.bl{border-width:2.6px;animation:tdyb 1.3s ease-in-out infinite}
-@keyframes tdyb{0%,100%{border-color:#fff;box-shadow:0 0 0 0 var(--yellow)}50%{border-color:var(--yellow);box-shadow:0 0 0 3px var(--yellow)}}
+.jn.td.bl{border-width:2.6px;animation:tdyb 1.6s ease-in-out infinite}
+@keyframes tdyb{0%,100%{border-color:#fff;box-shadow:0 0 0 0 var(--yellow)}50%{border-color:var(--yellow);box-shadow:0 0 0 5px var(--yellow)}}
 .jn.td.dn{animation:none}
 @keyframes tdb{0%,100%{box-shadow:0 0 0 0 rgba(237,226,0,0)}50%{box-shadow:0 0 0 6px rgba(237,226,0,.35)}}
 .jcard.focus .jn.td.keep:not(.ready){animation:none}
@@ -1068,9 +1068,9 @@ function homeScr(opt){
     for(const q of pp)if(q.x>x-5&&q.x<x+w+5&&q.y>y-5&&q.y<y+hh+5)bad+=1;
     const g2=Math.abs(y+ih*sc/2-p.y)*.9+bad*20+Math.hypot(Math.max(x,Math.min(p.x,x+w))-p.x,Math.max(y,Math.min(p.y,y+hh))-p.y)*.6+(1-sc)*120;
     if(!best||g2<best.g)best={x,y,sc,b:bad,g:g2}}}
-  { /* nothing right beside it: look for the nearest clear spot around the circle */
+  if(best.b>0){ /* nothing right beside it: look for the nearest clear spot around the circle */
    for(const sc of [1,.9,.8,.72]){const w=bw*sc,hh=bh*sc;
-    for(let y=p.y-hh-r-140;y<=p.y+r+160;y+=8)for(let x=10;x+w<=W-10;x+=8){let bad=0;
+    for(let y=p.y-hh-r-140;y<=p.y+r+160;y+=10)for(let x=Math.max(10,p.x-r-w-60);x+w<=Math.min(W-10,p.x+r+w+60);x+=10){let bad=0;
      if(y<st+8||y+hh>st+ch-10)continue;if(y<hB&&x+w>hL-4)continue;
      if(!foc&&P.some(q=>q.x>x-SZ/2-4&&q.x<x+w+SZ/2+4&&q.y>y-SZ/2-4&&q.y<y+hh+SZ/2+4))continue;
      for(const q of pp)if(q.x>x-5&&q.x<x+w+5&&q.y>y-5&&q.y<y+hh+5)bad+=1;if(bad>3)continue;
@@ -1126,8 +1126,8 @@ function homeScr(opt){
   for(let i=0;i<today;i++){if(done.has(i))later(()=>ns[i].classList.add('dn','fl'),t);t+=step}
   later(()=>ns[today].classList.add(tdone?'dn':'ar','fl'),t);t+=1200;
   later(()=>show(h1,0),t);t+=800;
-  later(()=>{h2.style.transition='opacity 1s cubic-bezier(.4,0,.2,1)';h2.style.opacity=1},t);t+=700;
-  later(()=>todayMsg(0,1300),t)};
+  later(()=>{h2.style.transition='opacity 1s cubic-bezier(.4,0,.2,1)';h2.style.opacity=1},t);t+=500;
+  later(()=>todayMsg(0,1200),t)};
  requestAnimationFrame(run);
  if(ST||window._nudge){const jb=s.querySelector('.gf [data-k="journey"]');if(jb){let off=false,last=Date.now(),nt=0;
   const go5=()=>{if(off)return;jb.classList.remove('nudge');void jb.offsetWidth;jb.classList.add('nudge');clearTimeout(nt);nt=setTimeout(()=>jb.classList.remove('nudge'),7800);last=Date.now()};
