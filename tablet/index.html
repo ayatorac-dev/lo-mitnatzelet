@@ -494,6 +494,14 @@ html.ph #edge{display:block}
 .tab .exs>.hdr,.tab .exs>.body{width:100%;max-width:400px;margin-inline:auto;align-self:center}
 .frame{flex:1;display:flex;flex-direction:column;border:1.3px solid var(--bur);border-radius:22px;padding:20px 16px 10px}
 .fna{margin-top:auto;display:flex;justify-content:space-between;padding-top:12px}
+/* phone build: the arrows always stay in view, and the choice areas are a little more compact */
+.nt .fna{position:sticky;bottom:0;z-index:5;pointer-events:none}.nt .fna>*{pointer-events:auto}
+.nt .sq .frm .opts{grid-template-columns:repeat(2,134px)!important;gap:26px 12px!important}
+.nt .sq .frm .opts .opt{width:134px!important}
+.nt .dk.sq .frm .opts .opt{padding-top:40px!important}
+.nt .dk.sq.rc .frm .opts .opt{padding:20px 12px 14px!important}
+.nt .frm .opts .opt{padding-top:24px!important;padding-bottom:15px!important}
+.nt .dk.oc .frm .opts{gap:20px!important}
 .hdr.nar{grid-template-columns:1fr;padding-inline:30px}
 .frm .ql{margin-bottom:24px}
 .frm .opts{border:0;padding:0;gap:10px}
@@ -783,7 +791,7 @@ try{if(localStorage.getItem(TKEY))done.set(today,{choice:0})}catch(e){}
 /* tablet build (tablet/index.html): the stage gets wider than the phone's 393pt, so a tablet shows more content at a calmer scale */
 const TAB=window.TAB===true;
 /* phone build: every font a little larger (×1.1), so the text reads comfortably on a phone */
-if(!TAB){const FS=1.22,up=rs=>{for(const r of rs){if(r.cssRules&&!r.style)up(r.cssRules);if(!r.style||!r.selectorText||/\.bw b/.test(r.selectorText))continue;const fs=r.style.fontSize;if(fs&&fs.endsWith('px'))r.style.fontSize=(parseFloat(fs)*FS).toFixed(1)+'px'}};try{for(const sh of document.styleSheets)up(sh.cssRules)}catch(e){}}let SW=393;
+if(!TAB){document.documentElement.classList.add('nt');const FS=1.22,up=rs=>{for(const r of rs){if(r.cssRules&&!r.style)up(r.cssRules);if(!r.style||!r.selectorText||/\.bw b/.test(r.selectorText))continue;const fs=r.style.fontSize;if(fs&&fs.endsWith('px'))r.style.fontSize=(parseFloat(fs)*(/\.opt|\.tbox|\.quote|\.bub|\.f3/.test(r.selectorText)?1.08:FS)).toFixed(1)+'px'}};try{for(const sh of document.styleSheets)up(sh.cssRules)}catch(e){}}let SW=393;
 function fit(){
  const vw=innerWidth,vh=innerHeight;
  const phone=vh>vw*1.25&&(matchMedia('(pointer:coarse)').matches||vw<=600);
@@ -1091,7 +1099,7 @@ function homeScr(opt){
    else if(d===2){x=p.x-R-22-w;y=cy}
    else {x=p.x<W/2?p.x+R+12:p.x-R-12-w;y=cy}
    x=Math.max(8,Math.min(W-8-w*sc,x));best={x,y,sc};const z=.487,LEFT=[4,6].includes([2, 1, 0, 4, 6, 5, 3][d]);fgo.style.alignSelf=LEFT?'flex-end':'';fgo.style.marginRight=LEFT?'':[13,4,3,12,17,15,8][d]*z+'px';fgo.style.marginLeft=LEFT?[40,2,2,4,15,61,112][d]*z+'px':''}else{fgo.style.marginRight='';fgo.style.marginLeft='';fgo.style.alignSelf=''}
-  if(!foc&&i%7===2&&best.x<p.x)best.x-=10;
+  if(!foc&&i%7===2){ /* ג: always to the left of its circle */const sc=Math.min(1,(p.x-r-22-10)/bw),gcv=[.632,.592,.613,.694,.631,.601,.619][2];best={x:p.x-r-22-bw*sc,y:p.y-ih*sc*gcv,sc}}
   fnr.style.zoom=best.sc;fnr.style.left=best.x/best.sc+'px';fnr.style.top=best.y/best.sc+'px'};
  if(!window._focPre){window._focPre=FOC.map(p=>p.map(src=>{const im=new Image();im.src=src;im.decode&&im.decode().catch(()=>0);return im}))}
  const msgIn=(i,d=0,bd=-1)=>{if(parseFloat(getComputedStyle(fnr).opacity)>.05&&!fnr.classList.contains('v')){later(()=>msgIn(i,d,bd),1150);return}const F=FOC[i%7];f1.src=F[0];f2.src=F[1];fnr.dataset.i=i;fnr.classList.toggle('nob',bd<0);fgo.classList.remove('v');
