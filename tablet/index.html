@@ -621,6 +621,7 @@ html.ph #edge{display:block}
 .fnr img{display:block;zoom:.487}
 /* tablet: the calmer, smaller sizes it had before */
 .tab .fnr img{zoom:.4}
+.nt .hm2 .hi2{font-size:16.5px;line-height:.98;max-width:215px}
 .tab .hm2 .hi2{font-size:17px;max-width:205px}
 .tab .hm2 .hi1{font-size:27px}
 .tab .zk,.tab .fct .f0{font-size:26px}
@@ -1095,11 +1096,11 @@ function homeScr(opt){
    const d=i%7,ih1=ih,w=bw,gc=[0.613,0.592,0.632,0.694,0.631,0.601,0.619][d],gb=[0.953,0.98,0.97,0.93,0.951,0.952,0.954][d],R=r,cy=p.y-ih1*gc;
    const zrg=document.createRange();zrg.selectNodeContents(f0);const zr=zrg.getBoundingClientRect(),zT=(zr.top-cb.top)/kk+st,zL=(zr.left-cb.left)/kk,jb=$('.jbk',s).getBoundingClientRect(),jL=(jb.left-cb.left)/kk;
    let x,y,sc=1;
-   if(d===0){x=Math.max(p.x+R+10,(p.x+R+zL)/2-w/2-14);y=zT-ih1*.02}
+   if(d===0){x=TAB?p.x+R+12:Math.max(p.x+R+10,(p.x+R+zL)/2-w/2-14);y=zT-ih1*.02}
    else if(d===1){x=p.x+R+22;y=p.y+R-ih1*gb}
    else if(d===3){sc=1;x=p.x-R-12-w*sc;y=p.y-ih1*sc*gc}
    else if(d===4){sc=1;x=p.x-R-8-w*sc;y=p.y-ih1*sc*gc}
-   else if(d===6){x=(p.x+R+jL)/2-w/2;y=p.y-R-ih1*(84/130)}
+   else if(d===6){x=TAB?p.x+R+16:(p.x+R+jL)/2-w/2;y=p.y-R-ih1*(84/130)}
    else if(d===5){x=p.x+R+12;y=cy}
    else if(d===2){x=p.x-R-22-w;y=cy}
    else {x=p.x<W/2?p.x+R+12:p.x-R-12-w;y=cy}
@@ -1139,8 +1140,8 @@ function homeScr(opt){
   for(let i=0;i<today;i++){if(done.has(i))later(()=>ns[i].classList.add('dn','fl'),t);t+=step}
   later(()=>ns[today].classList.add(tdone?'dn':'ar','fl'),t);t+=1200;
   later(()=>show(h1,0),t);t+=800;
-  later(()=>{h2.style.transition='opacity 1s cubic-bezier(.4,0,.2,1)';h2.style.opacity=1},t);t+=500;
-  later(()=>todayMsg(0,1200),t)};
+  later(()=>{h2.style.transition='opacity 1s cubic-bezier(.4,0,.2,1)';h2.style.opacity=1},t);t+=300;
+  later(()=>todayMsg(0,1000),t)};
  requestAnimationFrame(run);
  if(ST||window._nudge){const jb=s.querySelector('.gf [data-k="journey"]');if(jb){let off=false,last=Date.now(),nt=0;
   const go5=()=>{if(off)return;jb.classList.remove('nudge');void jb.offsetWidth;jb.classList.add('nudge');clearTimeout(nt);nt=setTimeout(()=>jb.classList.remove('nudge'),7800);last=Date.now()};
