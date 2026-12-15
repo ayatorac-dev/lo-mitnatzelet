@@ -619,6 +619,11 @@ html.ph #edge{display:block}
 .zk{position:absolute;margin:0;font:30px/.95 CBSE,CBE,sans-serif;color:#fff;z-index:2;opacity:0;transform:translateY(6px);transition:opacity 1s cubic-bezier(.4,0,.2,1),transform 1s cubic-bezier(.4,0,.2,1);pointer-events:none}
 .zk.v{opacity:1;transform:none}
 .fnr img{display:block;zoom:.487}
+/* tablet: the calmer, smaller sizes it had before */
+.tab .fnr img{zoom:.4}
+.tab .hm2 .hi2{font-size:17px;max-width:205px}
+.tab .hm2 .hi1{font-size:27px}
+.tab .zk,.tab .fct .f0{font-size:26px}
 .fnr .f1{position:absolute;top:0;left:0}
 .fgo{font:13px/1 NTB,sans-serif;color:var(--bur);background:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 5px 12px -7px rgba(100,16,21,.5);opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1);pointer-events:none}
 .fgo.v{opacity:1;pointer-events:auto;animation:fgp 6.4s ease-in-out .8s infinite}
@@ -637,7 +642,7 @@ html.ph #edge{display:block}
 .dcard h2{margin:0 0 6px;font:30px/1 CLE,sans-serif;color:#fff;font-weight:normal}
 .dcard .sub{font:14px/1 NTM,sans-serif;color:#fff;opacity:.85;margin-bottom:6px}
 .dcard .picker{background:none;height:96px;width:100%;border-radius:0}
-.jcard{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;z-index:0;touch-action:pan-y;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.jcard{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;z-index:0;touch-action:pan-y;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .jcard::-webkit-scrollbar{display:none}
 .jpath{position:relative;width:100%}
 .jl{position:absolute;left:0;top:0;overflow:visible}
@@ -1054,11 +1059,11 @@ function homeScr(opt){
  let busy=false,cur=-1,T=[],W=0,SZ=56,P=[];const later=(f,ms)=>T.push(setTimeout(f,ms)),stopAll=()=>{T.forEach(clearTimeout);T=[]};
  /* ---- the path: א at the top, ש at the bottom, the next week's first circle cut by the menu; scroll down for more ---- */
  const layout=()=>{W=cd.clientWidth;const ch=cd.clientHeight,hb=hw.getBoundingClientRect(),cb=cd.getBoundingClientRect();
-  const y0=Math.max(56,(hb.top-cb.top)+18),G=(ch-y0-14)/7+3;SZ=Math.round(Math.max(48,Math.min(66,G*.6)));
+  const y0=Math.max(56,(hb.top-cb.top)+18),G=(ch-y0-14)/7+3;SZ=Math.round(Math.max(TAB?40:48,Math.min(TAB?48:66,G*.6)));
   const A=Math.min(W*.25,150),X=i=>W/2+A*Math.sin(i*1.05-Math.PI/2),Y=i=>y0+i*G;
   P=ns.map((_,i)=>({x:X(i),y:Y(i)}));const H=Math.round(Y(NT-1)+G);
   jp.style.height=H+'px';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
-  const Q=[{x:X(-2),y:Y(-2)},{x:X(-1),y:Y(-1)},...P,{x:X(NT),y:Y(NT)}],f=n=>n.toFixed(1);let d='';
+  const Q=[...[-14,-13,-12,-11,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1].map(i=>({x:X(i),y:Y(i)})),...P,{x:X(NT),y:Y(NT)}],f=n=>n.toFixed(1);let d='';
   for(let i=1;i<Q.length;i++){const a=Q[Math.max(0,i-2)],p0=Q[i-1],p1=Q[i],c=Q[Math.min(Q.length-1,i+1)],k=1/6;d+=`M${f(p0.x)} ${f(p0.y)} C${f(p0.x+(p1.x-a.x)*k)} ${f(p0.y+(p1.y-a.y)*k)} ${f(p1.x-(c.x-p0.x)*k)} ${f(p1.y-(c.y-p0.y)*k)} ${f(p1.x)} ${f(p1.y)} `}
   pth.setAttribute('d',d);
   ns.forEach((n,i)=>{const p=P[i];Object.assign(n.style,{left:p.x+'px',top:p.y+'px',width:SZ+'px',height:SZ+'px',margin:`${-SZ/2}px 0 0 ${-SZ/2}px`,fontSize:(SZ*.34).toFixed(1)+'px'})})};
@@ -1098,7 +1103,7 @@ function homeScr(opt){
    else if(d===5){x=p.x+R+12;y=cy}
    else if(d===2){x=p.x-R-22-w;y=cy}
    else {x=p.x<W/2?p.x+R+12:p.x-R-12-w;y=cy}
-   x=Math.max(8,Math.min(W-8-w*sc,x));best={x,y,sc};const z=.487,LEFT=[4,6].includes([2, 1, 0, 4, 6, 5, 3][d]);fgo.style.alignSelf=LEFT?'flex-end':'';fgo.style.marginRight=LEFT?'':[13,4,3,12,17,15,8][d]*z+'px';fgo.style.marginLeft=LEFT?[40,2,2,4,15,61,112][d]*z+'px':''}else{fgo.style.marginRight='';fgo.style.marginLeft='';fgo.style.alignSelf=''}
+   x=Math.max(8,Math.min(W-8-w*sc,x));best={x,y,sc};const z=TAB?.4:.487,LEFT=[4,6].includes([2, 1, 0, 4, 6, 5, 3][d]);fgo.style.alignSelf=LEFT?'flex-end':'';fgo.style.marginRight=LEFT?'':[13,4,3,12,17,15,8][d]*z+'px';fgo.style.marginLeft=LEFT?[40,2,2,4,15,61,112][d]*z+'px':''}else{fgo.style.marginRight='';fgo.style.marginLeft='';fgo.style.alignSelf=''}
   if(!foc&&i%7===2){ /* ג: always to the left of its circle */const sc=Math.min(1,(p.x-r-22-10)/bw),gcv=[.632,.592,.613,.694,.631,.601,.619][2];best={x:p.x-r-22-bw*sc,y:p.y-ih*sc*gcv,sc}}
   fnr.style.zoom=best.sc;fnr.style.left=best.x/best.sc+'px';fnr.style.top=best.y/best.sc+'px'};
  if(!window._focPre){window._focPre=FOC.map(p=>p.map(src=>{const im=new Image();im.src=src;im.decode&&im.decode().catch(()=>0);return im}))}
