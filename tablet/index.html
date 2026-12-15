@@ -750,7 +750,7 @@ const TB='בחרי שאלה רלוונטית לך\nלהשבוע במיוחד ו�
 const TG='לפנייך סיטואציה והודעה מתנצלת.\nנסחי תגובה מחדש.';
 const EX=[
 {name:'ניסוח מחדש',frame:1,oc:1,yb:1,ac:'pink',fb:['כל\nהכבוד!','את ממש מיישמת','#fff'],pages:[
- {t:TG,b:[{k:'rw',who:'ליה',q:'ענית להודעה של חברה באיחור',o:'״ממש סליחה שלא עניתי בזמן,\nמצטערת שתקעתי אותך״',t:'״היי, רק עכשיו התפניתי לענות. מה שלומך?״'}]},
+ {t:TG,b:[{k:'rw',who:'ליה',q:'ענית להודעה של חברה באיחור',o:'״ממש סליחה שלא עניתי בזמן, מצטערת שתקעתי אותך״',t:'״היי, רק עכשיו התפניתי לענות. מה שלומך?״'}]},
  {t:TG,b:[{k:'rw',who:'עמית',q:'את צריכה לבקש מחבר בעבודה עזרה',o:'״סליחה שאני שוב משגעת אותך, אבל אולי תוכל לעזור לי רגע? זה משהו ממש קצר..״',t:'״היי, אני צריכה את העזרה שלך באיזושהי משימה. יש לך כמה דקות?״'}]}]},
 {name:'שאלה לחשיבה',frame:1,big1:2,oc:1,ac:'orange',fb:['מקסים!','זו הגישה הנכונה','#641015'],pages:[
  {t:TB,b:[{k:'path',o:['דעה. איזו דעה הייתה לי ולא אמרתי אותה?','הקטנה. איפה הקטנתי את עצמי?','גבול. איזה גבול בדיעבד הייתי צריכה להציב?'],a:[
@@ -1116,7 +1116,7 @@ function homeScr(opt){
     const R2=[1,-1,-1,-1,-1,1,1][d],gp=[12,22,22,12,8,12,16][d],xr=p.x+R+gp,xl=p.x-R-gp-w;
     let rt=R2>0;if(rt&&xr+w>W-8&&xl>=8)rt=false;else if(!rt&&xl<8&&xr+w<=W-8)rt=true;
     const room=rt?W-8-(p.x+R+gp):p.x-R-gp-8;sc=Math.min(1,room/w);x=rt?p.x+R+gp:p.x-R-gp-w*sc;
-    y=d===1?p.y+R-ih1*sc*gb:d===6?p.y-R-ih1*sc*(84/130):p.y-ih1*sc*gc;y=Math.max(st+8,Math.min(st+ch-bh*sc-12,y))}
+    y=d===1?p.y+R-ih1*sc*gb+ih1*sc*.3:d===6?p.y-R-ih1*sc*(84/130):p.y-ih1*sc*gc;y=Math.max(st+8,Math.min(st+ch-bh*sc-12,y))}
    else if(d===0){x=TAB?p.x+R+12:Math.max(p.x+R+10,(p.x+R+zL)/2-w/2-14);y=zT-ih1*.02}
    else if(d===1){x=p.x+R+22;y=p.y+R-ih1*gb}
    else if(d===3){sc=1;x=p.x-R-12-w*sc;y=p.y-ih1*sc*gc}
@@ -1274,7 +1274,6 @@ function exScr(day,state){
    let pv=null;if(B.prev){const [pp,pb]=B.prev.split('_').map(Number),PB=ex.pages[pp].b[pb],oi=state.ans[B.prev]??PB.c;pv=h('div','opts one');const ob=h('button','opt sel',OPT(PB.o[oi],ex.big1));ob.tabIndex=-1;pv.append(ob);blk.append(pv)}
    if(q)blk.append(q);
    if(B.k==='rw'){if(ex.frame){if(B.who)blk.append(h('div','bwho ebw',esc(B.who)));blk.append(h('div','bub in-b eb'))}blk.append(h('div','quote',esc(B.o)))}
-   if(!TAB&&B.k==='rw'&&ex.frame){const qq=blk.querySelector('.quote');setTimeout(()=>{if(!qq.isConnected)return;qq.style.maxWidth='100%';const lh=parseFloat(getComputedStyle(qq).lineHeight),pd=parseFloat(getComputedStyle(qq).paddingTop)*2;let f=parseFloat(getComputedStyle(qq).fontSize);while(qq.offsetHeight>lh/parseFloat(getComputedStyle(qq).fontSize)*f*2+pd+4&&f>12){f-=.5;qq.style.fontSize=f+'px'}},0)}
    const tb=tbox(text,B.ph,instant);blk.append(tb);reveal(blk);
    if(instant){res();return}
    if(ex.frame&&B.k==='rw'){const qu=blk.querySelector('.quote'),eb=blk.querySelector('.eb'),ew=blk.querySelector('.ebw');[eb,qu,tb,ew].forEach(e=>e&&e.classList.add('sf','rv'));const q2=state.p>0;setTimeout(()=>{eb.classList.add('in');ew&&ew.classList.add('in')},q2?500:1600);setTimeout(()=>qu.classList.add('in'),q2?1300:3200);setTimeout(()=>tb.classList.add('in'),q2?2100:5000);setTimeout(()=>tb.classList.add('wait'),q2?2600:5600)}else
