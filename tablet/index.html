@@ -1135,14 +1135,14 @@ function homeScr(opt){
   fnr.style.zoom=best.sc;fnr.style.left=best.x/best.sc+'px';fnr.style.top=best.y/best.sc+'px'};
  if(!window._focPre){window._focPre=FOC.map(p=>p.map(src=>{const im=new Image();im.src=src;im.decode&&im.decode().catch(()=>0);return im}))}
  const msgIn=(i,d=0,bd=-1,cb)=>{if(parseFloat(getComputedStyle(fnr).opacity)>.05&&!fnr.classList.contains('v')){later(()=>msgIn(i,d,bd,cb),1150);return}const F=FOC[i%7];f1.src=F[0];f2.src=F[1];fnr.dataset.i=i;fnr.classList.toggle('nob',bd<0);fgo.classList.remove('v');
-  Promise.all([f1.decode().catch(()=>0),f2.decode().catch(()=>0)]).then(()=>{place(i);later(()=>{fnr.classList.add('v');cb&&later(cb,1300)},d);if(bd>=0)later(()=>fgo.classList.add('v'),d+bd)})};
+  Promise.all([f1.decode().catch(()=>0),f2.decode().catch(()=>0)]).then(()=>{place(i);later(()=>{fnr.classList.add('v');cb&&later(cb,1500)},d);if(bd>=0)later(()=>fgo.classList.add('v'),d+bd)})};
  const msgOut=()=>{fnr.classList.remove('v');fgo.classList.remove('v');zk&&zk.classList.remove('v')};
  const start=i=>{if(s._gone)return;s._gone=1;stopAll();go(exScr(i%7),'none')};
  fgo.onclick=e=>{e.stopPropagation();start(+fnr.dataset.i)};
  /* today: message, then the circle starts to blink yellow — one tap opens the exercise */
  const zk=$('.zk',s);
  const zkIn=()=>{if(today!==3)return;const p=P[today],cb=cd.getBoundingClientRect(),kk=cb.width/cd.clientWidth||1,hb=hw.getBoundingClientRect(),rr=(hb.right-cb.left)/kk;zk.style.right=(W-rr)+'px';zk.style.top=(p.y-SZ/2-zk.offsetHeight-14)+'px';zk.classList.add('v')};
- const todayMsg=(d1,d2)=>{if(tdone)return;cur=today;if(today===3){zkIn();d1+=1000}if(TAB){msgIn(today,d1);later(()=>ns[today].classList.add('bl'),d1+d2+400)}else msgIn(today,d1,-1,()=>ns[today].classList.add('bl'))};
+ const todayMsg=(d1,d2)=>{if(tdone)return;cur=today;if(today===3){zkIn();d1+=2000}if(TAB){msgIn(today,d1);later(()=>ns[today].classList.add('bl'),d1+1500)}else msgIn(today,d1,-1,()=>ns[today].classList.add('bl'))};
  const mark=(i,d=450)=>{if(h2._i===i)return;h2._i=i;h2.style.opacity=0;clearTimeout(h2._t);h2._t=setTimeout(()=>{h2.textContent=CHEERS[i%7];h2.classList.toggle('wh',i!==today);h2.style.opacity=1},d)};
  ns.forEach((n,i)=>{
   n.onclick=()=>{
@@ -1152,8 +1152,8 @@ function homeScr(opt){
    h1.classList.add('in');h2.style.opacity=0;h2._i=-1;clearTimeout(h2._t);n.classList.add('keep');cd.classList.add('focus');hm.classList.add('jfo');cd.style.overflowY='hidden';
    later(()=>{h2.textContent=CHEERS[i%7];h2.classList.toggle('wh',i!==today);h2._i=i},900);
    later(()=>{h2.style.opacity=1},1100);
-   later(()=>{hw.classList.add('fx');f0.classList.add('v')},2400);
-   later(()=>msgIn(i,0,1400),TAB?3500:3900);later(()=>n.classList.add('ready'),TAB?3500:3900)}});
+   later(()=>{hw.classList.add('fx');f0.classList.add('v')},3100);
+   later(()=>msgIn(i,0,1500),4100);later(()=>n.classList.add('ready'),4100)}});
  $('.jbk',s).onclick=()=>{stopAll();msgOut();f0.classList.remove('v');hw.classList.remove('fx');cd.classList.remove('focus');hm.classList.remove('jfo');cd.style.overflowY='';
   ns.forEach(x=>x.classList.remove('keep','ready'));busy=false;mark(today);if(!tdone)later(()=>todayMsg(0,500),500)};
  /* ---- opening: the circles fill one after another up to today, then 'היי מיה' and the day's sentence, then the message ---- */
